@@ -65,6 +65,12 @@ fun MessagesScreen(
 ) {
     val layoutDirection = LocalLayoutDirection.current
 
+    LaunchedEffect(messages.size) {
+        if (messages.isNotEmpty() && searchQuery.isBlank()) {
+            listState.scrollToItem(messages.lastIndex)
+        }
+    }
+
     Column(
         modifier = modifier
             .padding(

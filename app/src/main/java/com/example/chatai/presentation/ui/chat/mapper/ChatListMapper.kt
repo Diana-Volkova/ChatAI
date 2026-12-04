@@ -16,29 +16,20 @@ object ChatListMapper {
         val result = mutableListOf<ChatListItem>()
         var previousDate: LocalDate? = null
 
-        messages
-            .sortedWith(
-                compareBy<Message> { it.timestamp }
-                    .thenBy { it.id }
-            )
-            .forEach { message ->
+        messages.forEach { message ->
 
-                val date = Instant
-                    .ofEpochMilli(message.timestamp)
-                    .atZone(zoneId)
-                    .toLocalDate()
+            val date = Instant
+                .ofEpochMilli(message.timestamp)
+                .atZone(zoneId)
+                .toLocalDate()
 
-                if (date != previousDate) {
-                    result.add(
-                        ChatListItem.DateSeparator(date)
-                    )
-                    previousDate = date
-                }
-
-                result.add(
-                    ChatListItem.MessageItem(message)
-                )
+            if (date != previousDate) {
+                result.add(ChatListItem.DateSeparator(date))
+                previousDate = date
             }
+
+            result.add(ChatListItem.MessageItem(message))
+        }
 
         return result
     }
