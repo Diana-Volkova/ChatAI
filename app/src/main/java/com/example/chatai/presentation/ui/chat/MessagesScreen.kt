@@ -31,7 +31,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateSet
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -111,7 +114,23 @@ fun Messages(
         ChatListMapper.map(messages)
     }
 
-    LaunchedEffect(chatItems.size) {
+    var scrollRequest by remember {
+        mutableIntStateOf(0)
+    }
+
+    LaunchedEffect(chatItems.size, scrollRequest) {
+        if (chatItems.isNotEmpty()) {
+            listState.animateScrollToItem(chatItems.lastIndex)
+        }
+    }
+
+    val lastMessage = messages.lastOrNull()
+
+    LaunchedEffect(
+        chatItems.size,
+        lastMessage?.text,
+        lastMessage?.alternatives
+    ) {
         if (chatItems.isNotEmpty()) {
             listState.animateScrollToItem(chatItems.lastIndex)
         }
@@ -161,6 +180,9 @@ fun Messages(
                         },
                         onGenerateAnotherAnswer = {
                             onGenerateAnotherAnswer(message)
+                        },
+                        onAnswerChanged = {
+                            scrollRequest++
                         }
                     )
                 }

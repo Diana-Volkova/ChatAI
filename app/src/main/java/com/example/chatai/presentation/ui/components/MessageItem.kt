@@ -62,6 +62,7 @@ fun MessageItem(
     onDelete: () -> Unit,
     onSelect: () -> Unit,
     onGenerateAnotherAnswer: () -> Unit,
+    onAnswerChanged: () -> Unit,
 ) {
     var menuExpanded by remember(message.id) { mutableStateOf(false) }
 
@@ -187,7 +188,10 @@ fun MessageItem(
                         ) {
                             if (answers.size > 1) {
                                 IconButton(
-                                    onClick = { selectedAnswer = answerIndex - 1 },
+                                    onClick = {
+                                        selectedAnswer = answerIndex - 1
+                                        onAnswerChanged()
+                                    },
                                     enabled = answerIndex > 0,
                                     modifier = Modifier
                                         .padding(end = Dimens.Spacing.itemSpacing)
@@ -259,7 +263,10 @@ fun MessageItem(
 
                             if (answers.size > 1) {
                                 IconButton(
-                                    onClick = { selectedAnswer = answerIndex + 1 },
+                                    onClick = {
+                                        selectedAnswer = answerIndex + 1
+                                        onAnswerChanged()
+                                    },
                                     enabled = answerIndex < answers.lastIndex,
                                     modifier = Modifier
                                         .padding(start = Dimens.Spacing.itemSpacing)
